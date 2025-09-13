@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markets - StockAndMoney</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <link rel="stylesheet" href="css/markets.css">
+</head>
+<body class="bg-gradient-to-tr from-blue-100 via-white to-green-100 min-h-screen font-inter">
+
+  <!-- Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+ <!-- Hero Section -->
+<section class="relative bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 py-28 lg:py-36 overflow-hidden">
+  <!-- Overlay Pattern -->
+  <div class="absolute inset-0 opacity-10 pointer-events-none"
+       style="background-image:url('https://www.transparenttextures.com/patterns/cubes.png');"></div>
+
+  <!-- Content -->
+  <div class="relative max-w-6xl mx-auto px-6 flex flex-col justify-center items-center text-center">
+    
+    <!-- Title -->
+    <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-white drop-shadow-md">
+      Live Market Data
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="mb-8 text-lg md:text-2xl max-w-2xl text-gray-100/95 leading-relaxed">
+      Access <span class="font-semibold text-yellow-200">real-time indices</span>, 
+      <span class="font-semibold text-pink-100">stock prices</span>, and 
+      <span class="font-semibold text-blue-100">professional insights</span> to stay ahead of the market.
+    </p>
+
+    <!-- Status Row -->
+    <div class="flex items-center gap-3 bg-white/10 px-5 py-2 rounded-full backdrop-blur-md shadow-md">
+      <span class="w-3 h-3 inline-block bg-green-400 rounded-full animate-pulse"></span>
+      <span class="text-sm text-gray-100">Markets Open • Last updated: <span id="update-time">--:--:--</span></span>
+    </div>
+
+    <!-- Trust Line -->
+    <p class="mt-8 text-sm text-gray-100/90">
+      Trusted by <span class="font-semibold text-white">50,000+ investors</span> worldwide 🌍
+    </p>
+  </div>
+</section>
+
+
+  <!-- Major Indices -->
+  <section class="py-8">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8">Major Indices</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- NIFTY 50 -->
+        <div class="market-glass rounded-2xl p-6">
+          <div class="flex justify-between items-center mb-3">
+            <div>
+              <h3 class="text-xl font-bold text-blue-900">NIFTY 50</h3>
+              <span class="text-gray-500">National Stock Exchange</span>
+            </div>
+            <div class="bg-blue-100 p-2 rounded-lg">
+              <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="mb-3">
+            <span class="text-3xl font-bold text-gray-900 block" id="nifty-price">22,147.10</span>
+            <span id="nifty-change" class="text-green-600 font-semibold mr-1">+185.35</span>
+            <span id="nifty-percent" class="text-green-600 text-sm font-medium">+0.85%</span>
+          </div>
+          <div class="h-12 mt-1">
+            <canvas id="nifty-chart" class="w-full h-full"></canvas>
+          </div>
+        </div>
+        <!-- SENSEX -->
+        <div class="market-glass rounded-2xl p-6">
+          <div class="flex justify-between items-center mb-3">
+            <div>
+              <h3 class="text-xl font-bold text-blue-900">SENSEX</h3>
+              <span class="text-gray-500">Bombay Stock Exchange</span>
+            </div>
+            <div class="bg-green-100 p-2 rounded-lg">
+              <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="mb-3">
+            <span class="text-3xl font-bold text-gray-900 block" id="sensex-price">72,943.68</span>
+            <span id="sensex-change" class="text-green-600 font-semibold mr-1">+524.12</span>
+            <span id="sensex-percent" class="text-green-600 text-sm font-medium">+0.72%</span>
+          </div>
+          <div class="h-12 mt-1">
+            <canvas id="sensex-chart" class="w-full h-full"></canvas>
+          </div>
+        </div>
+        <!-- BANK NIFTY -->
+        <div class="market-glass rounded-2xl p-6">
+          <div class="flex justify-between items-center mb-3">
+            <div>
+              <h3 class="text-xl font-bold text-blue-900">BANK NIFTY</h3>
+              <span class="text-gray-500">Banking Sector Index</span>
+            </div>
+            <div class="bg-red-100 p-2 rounded-lg">
+              <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.293l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="mb-3">
+            <span class="text-3xl font-bold text-gray-900 block" id="banknifty-price">51,234.75</span>
+            <span id="banknifty-change" class="text-red-600 font-semibold mr-1">-234.25</span>
+            <span id="banknifty-percent" class="text-red-600 text-sm font-medium">-0.46%</span>
+          </div>
+          <div class="h-12 mt-1">
+            <canvas id="banknifty-chart" class="w-full h-full"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sectoral Indices: modern layout -->
+      <div class="my-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8 mt-12">Sectoral Performance</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div class="market-glass rounded-xl p-6 flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <div>
+                <h4 class="font-bold text-blue-900">NIFTY IT</h4>
+                <span class="text-xs text-gray-500">Technology</span>
+              </div>
+              <span class="text-green-600 text-lg font-bold">▲</span>
+            </div>
+            <span class="text-2xl font-bold text-gray-900">29,847.23</span>
+            <span class="text-sm text-green-600">+1.15%</span>
+          </div>
+          <div class="market-glass rounded-xl p-6 flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <div>
+                <h4 class="font-bold text-blue-900">NIFTY AUTO</h4>
+                <span class="text-xs text-gray-500">Automobile</span>
+              </div>
+              <span class="text-red-600 text-lg font-bold">▼</span>
+            </div>
+            <span class="text-2xl font-bold text-gray-900">21,456.32</span>
+            <span class="text-sm text-red-600">-0.78%</span>
+          </div>
+          <div class="market-glass rounded-xl p-6 flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <div>
+                <h4 class="font-bold text-blue-900">NIFTY PHARMA</h4>
+                <span class="text-xs text-gray-500">Pharmaceutical</span>
+              </div>
+              <span class="text-green-600 text-lg font-bold">▲</span>
+            </div>
+            <span class="text-2xl font-bold text-gray-900">18,923.67</span>
+            <span class="text-sm text-green-600">+0.92%</span>
+          </div>
+          <div class="market-glass rounded-xl p-6 flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <div>
+                <h4 class="font-bold text-blue-900">NIFTY ENERGY</h4>
+                <span class="text-xs text-gray-500">Energy Sector</span>
+              </div>
+              <span class="text-green-600 text-lg font-bold">▲</span>
+            </div>
+            <span class="text-2xl font-bold text-gray-900">34,267.85</span>
+            <span class="text-sm text-green-600">+1.24%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gainers & Losers-->
+  <section class="mb-12">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Top Gainers -->
+      <div class="market-glass rounded-2xl p-6">
+        <h3 class="text-xl font-bold text-green-700 mb-4 flex items-center">
+          <span class="inline-flex mr-2 rounded bg-green-100 p-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z"/></svg>
+          </span>
+          Top Gainers
+        </h3>
+        <div class="space-y-4">
+          <div class="flex justify-between items-center border-b pb-2">
+            <div>
+              <div class="font-medium text-gray-900">RELIANCE</div>
+              <div class="text-xs text-gray-500">Reliance Industries</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-gray-900">₹2,847.50</div>
+              <div class="text-green-600 font-medium text-xs">+34.25 (+1.22%)</div>
+            </div>
+          </div>
+          <div class="flex justify-between items-center border-b pb-2">
+            <div>
+              <div class="font-medium text-gray-900">TCS</div>
+              <div class="text-xs text-gray-500">Tata Consultancy Services</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-gray-900">₹4,123.75</div>
+              <div class="text-green-600 font-medium text-xs">+32.80 (+0.80%)</div>
+            </div>
+          </div>
+          <div class="flex justify-between items-center border-b pb-2">
+            <div>
+              <div class="font-medium text-gray-900">HDFC BANK</div>
+              <div class="text-xs text-gray-500">HDFC Bank Limited</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-gray-900">₹1,687.90</div>
+              <div class="text-green-600 font-medium text-xs">+8.45 (+0.50%)</div>
+            </div>
+          </div>
+          <div class="flex justify-between items-center border-b pb-2">
+            <div>
+              <div class="font-medium text-gray-900">ICICI BANK</div>
+              <div class="text-xs text-gray-500">ICICI Bank Limited</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-gray-900">₹1,267.30</div>
+              <div class="text-green-600 font-medium text-xs">+13.95 (+1.11%)</div>
+            </div>
+          </div>
+          <div class="flex justify-between items-center">
+            <div>
+              <div class="font-medium text-gray-900">BHARTI AIRTEL</div>
+              <div class="text-xs text-gray-500">Bharti Airtel Limited</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-gray-900">₹1,456.25</div>
+              <div class="text-green-600 font-medium text-xs">+21.30 (+1.48%)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Top Losers -->
+      <div class="market-glass rounded-2xl p-6">
+        <h3 class="text-xl font-bold text-red-700 mb-4 flex items-center">
+          <span class="inline-flex mr-2 rounded bg-red-100 p-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 10.293a1 1 0 010 1.414l-6 6a1 1 0 01-1.414 0l-6-6a1 1 0 111.414-1.414L9 14.586V3a1 1 0 112 0v11.586l4.293-4.293a1 1 0 011.414 0z"/></svg>
+          </span>
+          Top Losers
+        </h3>
+        <div class="space-y-4">
+          <div class="flex justify-between items-center border-b pb-2">
+            <div>
+              <div class="font-medium text-gray-900">ITC</div>
+              <div class="text-xs text-gray-500">ITC Limited</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-gray-900">₹456.75</div>
+              <div class="text-red-600 font-medium text-xs">-3.25 (-0.71%)</div>
+            </div>
+          </div>
+          <div class="flex justify-between items-center border-b pb-2">
+            <div>
+              <div class="font-medium text-gray-900">MARUTI</div>
+              <div class="text-xs text-gray-500">Maruti Suzuki India</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-gray-900">₹12,345.60</div>
+              <div class="text-red-600 font-medium text-xs">-89.40 (-0.72%)</div>
+            </div>
+          </div>
+          <div class="flex justify-between items-center border-b pb-2">
+            <div>
+              <div class="font-medium text-gray-900">WIPRO</div>
+              <div class="text-xs text-gray-500">Wipro Limited</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-gray-900">₹567.85</div>
+              <div class="text-red-600 font-medium text-xs">-4.15 (-0.73%)</div>
+            </div>
+          </div>
+          <div class="flex justify-between items-center border-b pb-2">
+            <div>
+              <div class="font-medium text-gray-900">AXIS BANK</div>
+              <div class="text-xs text-gray-500">Axis Bank Limited</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-gray-900">₹1,234.50</div>
+              <div class="text-red-600 font-medium text-xs">-8.75 (-0.70%)</div>
+            </div>
+          </div>
+          <div class="flex justify-between items-center">
+            <div>
+              <div class="font-medium text-gray-900">TATA STEEL</div>
+              <div class="text-xs text-gray-500">Tata Steel Limited</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-gray-900">₹145.30</div>
+              <div class="text-red-600 font-medium text-xs">-1.20 (-0.82%)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Activity Summary -->
+  <div class="max-w-6xl mx-auto px-4 mb-14">
+    <div class="market-glass rounded-2xl p-8 flex flex-wrap justify-between items-center gap-7">
+      <div class="text-center flex-1">
+        <div class="text-3xl font-extrabold text-green-600">1,247</div>
+        <div class="text-sm text-gray-600">Advances</div>
+      </div>
+      <div class="text-center flex-1">
+        <div class="text-3xl font-extrabold text-red-600">856</div>
+        <div class="text-sm text-gray-600">Declines</div>
+      </div>
+      <div class="text-center flex-1">
+        <div class="text-3xl font-extrabold text-gray-700">234</div>
+        <div class="text-sm text-gray-600">Unchanged</div>
+      </div>
+      <div class="text-center flex-1">
+        <div class="text-3xl font-extrabold text-blue-600">₹45,678 Cr</div>
+        <div class="text-sm text-gray-600">Total Volume</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- International Markets -->
+  <section class="py-12 bg-gradient-to-l from-gray-100 to-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8">Global Markets</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="market-glass rounded-xl p-6 text-center">
+          <div class="flex justify-between items-center mb-2">
+            <span>
+              <h4 class="text-lg font-bold text-blue-900">DOW JONES</h4>
+              <span class="text-xs text-gray-500">United States</span>
+            </span>
+            <span class="text-xs ml-auto px-2 py-1 bg-gray-200 rounded uppercase text-gray-600">Closed</span>
+          </div>
+          <div class="text-2xl font-bold text-gray-900 mt-2">39,781.37</div>
+          <div class="text-sm text-green-600">+123.45 (+0.31%)</div>
+        </div>
+        <div class="market-glass rounded-xl p-6 text-center">
+          <div class="flex justify-between items-center mb-2">
+            <span>
+              <h4 class="text-lg font-bold text-blue-900">NASDAQ</h4>
+              <span class="text-xs text-gray-500">United States</span>
+            </span>
+            <span class="text-xs ml-auto px-2 py-1 bg-gray-200 rounded uppercase text-gray-600">Closed</span>
+          </div>
+          <div class="text-2xl font-bold text-gray-900 mt-2">17,824.92</div>
+          <div class="text-sm text-red-600">-45.67 (-0.26%)</div>
+        </div>
+        <div class="market-glass rounded-xl p-6 text-center">
+          <div class="flex justify-between items-center mb-2">
+            <span>
+              <h4 class="text-lg font-bold text-blue-900">HANG SENG</h4>
+              <span class="text-xs text-gray-500">Hong Kong</span>
+            </span>
+            <span class="text-xs ml-auto px-2 py-1 bg-gray-200 rounded uppercase text-gray-600">Closed</span>
+          </div>
+          <div class="text-2xl font-bold text-gray-900 mt-2">16,725.86</div>
+          <div class="text-sm text-green-600">+234.12 (+1.42%)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts for live time, chart, data simulation -->
+  <script src="js/markets.js"></script>
+</body>
+</html>

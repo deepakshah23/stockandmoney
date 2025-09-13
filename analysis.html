@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis - StockAndMoney</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="css/analysis.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <div id="navbar-placeholder"></div>
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 text-gray-900 py-28 lg:py-36 overflow-hidden w-full">
+  <div class="absolute inset-0 bg-white/10 backdrop-blur-sm"></div> <!-- subtle overlay -->
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
+    <!-- Title -->
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 text-white drop-shadow-md">
+      Market Analysis & Insights
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-lg sm:text-xl text-white/90 max-w-3xl mx-auto mb-10 leading-relaxed">
+      Empower your investment journey with 
+      <span class="font-semibold">AI-driven insights</span>, 
+      <span class="font-semibold">real-time market analysis</span>, 
+      and <span class="font-semibold">expert research reports</span> — all in one platform.
+    </p>
+
+    <!-- Features with pulse dots -->
+    <div class="flex flex-wrap justify-center gap-6 text-sm font-medium mb-10">
+      <div class="flex items-center space-x-2">
+        <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+        <span class="text-white">Live Analysis</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <div class="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
+        <span class="text-white">AI Insights</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <div class="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+        <span class="text-white">Expert Reports</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <div class="w-3 h-3 bg-pink-500 rounded-full animate-pulse"></div>
+        <span class="text-white">Custom Strategies</span>
+      </div>
+    </div>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+      <a href="#get-started" 
+         class="px-8 py-4 rounded-xl bg-white text-emerald-600 font-semibold shadow hover:shadow-lg hover:bg-gray-100 transition">
+        Get Started
+      </a>
+      <a href="#learn-more" 
+         class="px-8 py-4 rounded-xl bg-emerald-700/80 text-white font-semibold shadow hover:shadow-lg hover:bg-emerald-800 transition">
+        Learn More
+      </a>
+    </div>
+
+    <!-- Extra Note -->
+    <p class="mt-6 text-sm text-white/80">
+      Trusted by <span class="font-semibold text-white">50,000+ investors</span> worldwide 🌍
+    </p>
+  </div>
+</section>
+
+
+    <!-- Analysis Navigation Tabs -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center space-x-0 sm:space-x-8 border-b border-gray-200">
+                <button class="analysis-tab tab-active px-4 py-2 font-medium text-sm" data-tab="technical">
+                    Technical Analysis
+                </button>
+                <button class="analysis-tab px-4 py-2 font-medium text-sm text-gray-600 hover:text-blue-600" data-tab="fundamental">
+                    Fundamental Analysis
+                </button>
+                <button class="analysis-tab px-4 py-2 font-medium text-sm text-gray-600 hover:text-blue-600" data-tab="sector">
+                    Sector Analysis
+                </button>
+                <button class="analysis-tab px-4 py-2 font-medium text-sm text-gray-600 hover:text-blue-600" data-tab="portfolio">
+                    Portfolio Analysis
+                </button>
+                <button class="analysis-tab px-4 py-2 font-medium text-sm text-gray-600 hover:text-blue-600" data-tab="news">
+                    Market News
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Analysis Tab -->
+    <section id="technical-tab" class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Stock Search -->
+            <div class="mb-8">
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Technical Analysis</h2>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-1">
+                            <input type="text" id="stock-search" placeholder="Enter stock symbol (e.g., RELIANCE, TCS)" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <button id="analyze-btn" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-8 py-3 rounded-xl font-medium hover:from-blue-600 hover:to-indigo-700 transition-all">
+                            Analyze
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Analysis Results -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Price Chart -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-gray-900">RELIANCE - Price Chart</h3>
+                        <div class="flex space-x-2">
+                            <button class="chart-period active bg-blue-500 text-white px-3 py-1 rounded-lg text-sm" data-period="1D">1D</button>
+                            <button class="chart-period bg-gray-200 text-gray-700 px-3 py-1 rounded-lg text-sm" data-period="1W">1W</button>
+                            <button class="chart-period bg-gray-200 text-gray-700 px-3 py-1 rounded-lg text-sm" data-period="1M">1M</button>
+                            <button class="chart-period bg-gray-200 text-gray-700 px-3 py-1 rounded-lg text-sm" data-period="1Y">1Y</button>
+                        </div>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="price-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Technical Indicators -->
+                <div class="space-y-6">
+                    <!-- RSI Indicator -->
+                    <div class="analysis-card bg-white rounded-2xl p-6 shadow-lg">
+                        <h4 class="font-bold text-gray-900 mb-4">RSI (14)</h4>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl font-bold text-orange-600">67.8</span>
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium">Neutral</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                            <div class="bg-orange-500 h-2 rounded-full" style="width: 67.8%"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span>Oversold (30)</span>
+                            <span>Overbought (70)</span>
+                        </div>
+                    </div>
+
+                    <!-- MACD -->
+                    <div class="analysis-card bg-white rounded-2xl p-6 shadow-lg">
+                        <h4 class="font-bold text-gray-900 mb-4">MACD</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">MACD Line:</span>
+                                <span class="font-medium text-green-600">+12.45</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Signal Line:</span>
+                                <span class="font-medium text-blue-600">+8.32</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Histogram:</span>
+                                <span class="font-medium text-green-600">+4.13</span>
+                            </div>
+                            <div class="mt-3 text-center">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Bullish Signal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Moving Averages -->
+                    <div class="analysis-card bg-white rounded-2xl p-6 shadow-lg">
+                        <h4 class="font-bold text-gray-900 mb-4">Moving Averages</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">MA 20:</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-medium">₹2,834</span>
+                                    <span class="text-green-600 text-xs">↗ Buy</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">MA 50:</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-medium">₹2,789</span>
+                                    <span class="text-green-600 text-xs">↗ Buy</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">MA 200:</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-medium">₹2,678</span>
+                                    <span class="text-green-600 text-xs">↗ Buy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Support & Resistance -->
+                    <div class="analysis-card bg-white rounded-2xl p-6 shadow-lg">
+                        <h4 class="font-bold text-gray-900 mb-4">Support & Resistance</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-red-600">Resistance 2:</span>
+                                <span class="font-medium">₹2,920</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-red-600">Resistance 1:</span>
+                                <span class="font-medium">₹2,885</span>
+                            </div>
+                            <div class="flex justify-between border-t border-b py-2">
+                                <span class="text-sm text-gray-600">Current Price:</span>
+                                <span class="font-bold">₹2,847</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-green-600">Support 1:</span>
+                                <span class="font-medium">₹2,810</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-green-600">Support 2:</span>
+                                <span class="font-medium">₹2,765</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Summary -->
+            <div class="mt-8 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">Technical Summary</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.293l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-green-600 text-xl">BUY</h4>
+                        <p class="text-sm text-gray-600">Strong Buy Signal</p>
+                        <p class="text-xs text-gray-500 mt-1">8/10 indicators bullish</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-blue-600 text-xl">₹2,885</h4>
+                        <p class="text-sm text-gray-600">Target Price</p>
+                        <p class="text-xs text-gray-500 mt-1">+1.3% upside</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-red-600 text-xl">₹2,810</h4>
+                        <p class="text-sm text-gray-600">Stop Loss</p>
+                        <p class="text-xs text-gray-500 mt-1">-1.3% downside</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fundamental Analysis Tab (Hidden by default) -->
+    <section id="fundamental-tab" class="py-12 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Financial Ratios -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Key Financial Ratios</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <span class="font-medium text-gray-900">P/E Ratio</span>
+                                <p class="text-xs text-gray-500">Price to Earnings</p>
+                            </div>
+                            <span class="text-lg font-bold text-blue-600">24.5</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <span class="font-medium text-gray-900">P/B Ratio</span>
+                                <p class="text-xs text-gray-500">Price to Book</p>
+                            </div>
+                            <span class="text-lg font-bold text-green-600">2.8</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <span class="font-medium text-gray-900">ROE</span>
+                                <p class="text-xs text-gray-500">Return on Equity</p>
+                            </div>
+                            <span class="text-lg font-bold text-green-600">18.5%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <span class="font-medium text-gray-900">Debt/Equity</span>
+                                <p class="text-xs text-gray-500">Debt to Equity</p>
+                            </div>
+                            <span class="text-lg font-bold text-orange-600">0.45</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <span class="font-medium text-gray-900">Dividend Yield</span>
+                                <p class="text-xs text-gray-500">Annual Dividend</p>
+                            </div>
+                            <span class="text-lg font-bold text-purple-600">3.2%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue & Profit Chart -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Revenue & Profit Trend</h3>
+                    <div class="h-80">
+                        <canvas id="fundamental-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peer Comparison -->
+            <div class="mt-8 bg-white rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">Peer Comparison</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Company</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">P/E</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">ROE</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Debt/Equity</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Market Cap</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="bg-blue-50">
+                                <td class="px-4 py-4 font-medium text-blue-600">RELIANCE</td>
+                                <td class="px-4 py-4">24.5</td>
+                                <td class="px-4 py-4 text-green-600">18.5%</td>
+                                <td class="px-4 py-4">0.45</td>
+                                <td class="px-4 py-4">₹19.2L Cr</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4">ONGC</td>
+                                <td class="px-4 py-4">12.3</td>
+                                <td class="px-4 py-4">15.2%</td>
+                                <td class="px-4 py-4">0.25</td>
+                                <td class="px-4 py-4">₹2.8L Cr</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4">IOC</td>
+                                <td class="px-4 py-4">8.9</td>
+                                <td class="px-4 py-4">12.8%</td>
+                                <td class="px-4 py-4">0.68</td>
+                                <td class="px-4 py-4">₹1.9L Cr</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sector Analysis Tab (Hidden by default) -->
+    <section id="sector-tab" class="py-12 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">Sector Performance Analysis</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Sector cards would go here -->
+                <div class="analysis-card bg-white rounded-2xl p-6 shadow-lg">
+                    <h4 class="font-bold text-gray-900 mb-4">Banking Sector</h4>
+                    <div class="text-2xl font-bold text-green-600 mb-2">+2.1%</div>
+                    <p class="text-sm text-gray-600 mb-4">Strong performance driven by credit growth</p>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span>HDFC Bank</span>
+                            <span class="text-green-600">+1.2%</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>ICICI Bank</span>
+                            <span class="text-green-600">+0.8%</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- More sector cards... -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Analysis Tab (Hidden by default) -->
+    <section id="portfolio-tab" class="py-12 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">Portfolio Analysis</h2>
+            <div class="text-center py-16">
+                <div class="bg-gray-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Connect Your Portfolio</h3>
+                <p class="text-gray-600 mb-6">Link your trading accounts to get detailed portfolio analysis</p>
+                <button class="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                    Connect Portfolio
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Tab (Hidden by default) -->
+    <section id="news-tab" class="py-12 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">Latest Market News</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- News articles would go here -->
+                <article class="analysis-card bg-white rounded-2xl p-6 shadow-lg">
+                    <h3 class="font-bold text-gray-900 mb-2">RBI Monetary Policy Decision Expected This Week</h3>
+                    <p class="text-gray-600 text-sm mb-4">Market experts predict a status quo on interest rates as inflation remains within target range...</p>
+                    <div class="flex justify-between items-center text-sm text-gray-500">
+                        <span>Economic Times</span>
+                        <span>2 hours ago</span>
+                    </div>
+                </article>
+                <!-- More news articles... -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <script src="js/analysis.js"></script>
+</body>
+</html>

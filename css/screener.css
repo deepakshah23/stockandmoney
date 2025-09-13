@@ -1,0 +1,51 @@
+ .filter-card { transition: all 0.3s ease; }
+        .filter-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(54, 69, 79, 0.2); }
+        .stock-row:hover { background-color: #f8fafc; }
+        .market-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #87CEEB, #50C878);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .theme-gradient {
+            background: linear-gradient(135deg, #36454F, #50C878, #87CEEB);
+        }
+        .charcoal-gradient {
+            background: linear-gradient(135deg, #36454F, #708090);
+        }
+        .emerald-gradient {
+            background: linear-gradient(135deg, #50C878, #87CEEB);
+        }
+        .fuchsia-gradient {
+            background: linear-gradient(135deg, #FF1493, #FFBF00);
+        }
+        .glass-card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(24px);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1.5px 6px rgba(0,0,0,0.04);
+    transition-property: transform;
+    transition-duration: 300ms;
+    min-height: 260px;
+  }
+  .glass-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  }
+  .progress-bar {
+    background-color: #e5e7eb;
+    border-radius: 9999px;
+    height: 0.5rem;
+    overflow: hidden;
+  }
+  .progress-bar .fill {
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-image: linear-gradient(to right, var(--tw-gradient-stops, #3b82f6, #06b6d4));
+  }

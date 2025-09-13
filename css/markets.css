@@ -1,0 +1,13 @@
+ .market-glass {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px) saturate(140%);
+      box-shadow: 0 8px 36px 0 rgba(25, 91, 255, 0.09);
+      border: 1px solid rgba(200,215,255,0.30);
+      transition: transform 0.25s;
+    }
+    .market-glass:hover {
+      transform: translateY(-4px) scale(1.012);
+      box-shadow: 0 12px 54px 0 rgba(20,80,230,0.11);
+    }
+    @keyframes pulse-dot { 0%,100% {opacity:1;} 50% {opacity:0.5;} }
+    .pulse-dot { animation: pulse-dot 1s infinite; }

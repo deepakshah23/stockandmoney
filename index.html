@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockAndMoney - Your Gateway to Smart Investing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1f2937',
+                        'success-green': '#16a34a',
+                        'alert-red': '#dc2626',
+                        'neutral-bg': '#fafcff',
+                        'accent': '#d97706'
+                    },
+                    animation: {
+                        'fadeInUp': 'fadeInUp 0.6s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'ticker': 'ticker 60s linear infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/index.css">
+
+</head>
+<body class="bg-slate-50 text-gray-800 overflow-x-hidden">
+    <!-- Navigation (Include from navbar.html) -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Updated Hero Section -->
+    <section class="relative min-h-[90vh] w-full bg-cover bg-center flex items-center overflow-x-clip"
+        style="background-image: url('/images/stock\ \(2\).jpg');">
+        <div class="absolute inset-0 hero-gradient backdrop-blur-[1px]"></div>
+        
+        <div class="w-full">
+            <div class="container-custom relative z-10 py-16 sm:py-20 lg:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <!-- Hero Content -->
+                    <div class="lg:col-span-6 xl:col-span-7 animate-fadeInUp space-y-6 lg:space-y-8 px-4 sm:px-6 lg:px-0">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight text-balance text-center lg:text-left text-white">
+                            Smart Investing
+                            <span class="block mt-2 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
+                                Made Simple
+                            </span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto lg:mx-0 text-center lg:text-left text-balance leading-relaxed">
+                            Access real-time market data, powerful screening tools, and comprehensive analysis to make informed investment decisions.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <button class="px-8 py-4 rounded-xl font-semibold text-lg bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300">
+                                Start Exploring Markets
+                            </button>
+                            <button class="px-8 py-4 rounded-xl font-semibold text-lg border-2 border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all duration-300 backdrop-blur-sm">
+                                Watch Demo
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Market Overview Card -->
+                    <div class="lg:col-span-6 xl:col-span-5 animate-float px-4 sm:px-6 lg:px-0 floating-elements">
+                        <div class="bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-lg rounded-3xl p-6 lg:p-8 border border-slate-700/50 shadow-2xl">
+                            <h3 class="text-lg sm:text-xl lg:text-2xl font-semibold mb-4 lg:mb-6 text-white text-center lg:text-left">Live Market Overview</h3>
+                            <div class="space-y-3 lg:space-y-4">
+                                <!-- NIFTY 50 -->
+                                <div class="flex justify-between items-center p-3 sm:p-4 bg-slate-800/60 backdrop-blur-sm rounded-xl border border-slate-700/30">
+                                    <div>
+                                        <div class="font-medium text-white text-sm sm:text-base">NIFTY 50</div>
+                                        <div class="text-xs sm:text-sm text-gray-400">NSE</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-bold text-emerald-400 text-sm sm:text-base">22,147.10</div>
+                                        <div class="text-xs sm:text-sm text-emerald-400">+185.35 (+0.85%)</div>
+                                    </div>
+                                </div>
+                                <!-- SENSEX -->
+                                <div class="flex justify-between items-center p-3 sm:p-4 bg-slate-800/60 backdrop-blur-sm rounded-xl border border-slate-700/30">
+                                    <div>
+                                        <div class="font-medium text-white text-sm sm:text-base">SENSEX</div>
+                                        <div class="text-xs sm:text-sm text-gray-400">BSE</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-bold text-emerald-400 text-sm sm:text-base">72,943.68</div>
+                                        <div class="text-xs sm:text-sm text-emerald-400">+524.12 (+0.72%)</div>
+                                    </div>
+                                </div>
+                                <!-- BANK NIFTY -->
+                                <div class="flex justify-between items-center p-3 sm:p-4 bg-slate-800/60 backdrop-blur-sm rounded-xl border border-slate-700/30">
+                                    <div>
+                                        <div class="font-medium text-white text-sm sm:text-base">BANK NIFTY</div>
+                                        <div class="text-xs sm:text-sm text-gray-400">NSE</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-bold text-red-400 text-sm sm:text-base">51,234.75</div>
+                                        <div class="text-xs sm:text-sm text-red-400">-234.25 (-0.46%)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Info Cards - Responsive positioning -->
+                        <span class="pointer-events-none absolute -top-4 sm:-top-6 lg:-top-8 -left-4 sm:-left-6 lg:-left-8 hidden sm:flex">
+                            <div class="flex items-center bg-white shadow-lg rounded-xl px-3 sm:px-4 py-2 space-x-2 border border-green-500 animate-float-updown">
+                                <svg class="w-5 sm:w-6 lg:w-7 h-5 sm:h-6 lg:h-7 text-green-600" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                    <rect x="3" y="10" width="3" height="10" rx="1" fill="currentColor"/>
+                                    <rect x="9" y="6" width="3" height="14" rx="1" fill="currentColor"/>
+                                    <rect x="15" y="14" width="3" height="6" rx="1" fill="currentColor"/>
+                                </svg>
+                                <span class="text-green-600 font-bold text-xs sm:text-sm">Stocks</span>
+                            </div>
+                        </span>
+
+                        <span class="pointer-events-none absolute -top-4 sm:-top-6 lg:-top-8 -right-4 sm:-right-6 lg:-right-8 hidden sm:flex">
+                            <div class="flex items-center bg-white shadow-lg rounded-xl px-3 sm:px-4 py-2 space-x-2 border border-indigo-500 animate-float-updown-rev">
+                                <svg class="w-5 sm:w-6 lg:w-7 h-5 sm:h-6 lg:h-7 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <polyline points="3 17 9 11 13 15 21 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <polyline points="21 13 21 7 15 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="text-indigo-600 font-bold text-xs sm:text-sm">Growth</span>
+                            </div>
+                        </span>
+
+                        <span class="pointer-events-none absolute -bottom-4 sm:-bottom-6 lg:-bottom-8 -left-4 sm:-left-6 lg:-left-8 hidden sm:flex">
+                            <div class="flex items-center bg-white shadow-lg rounded-xl px-3 sm:px-4 py-2 space-x-2 border border-yellow-400 animate-float-updown-rev">
+                                <svg class="w-5 sm:w-6 lg:w-7 h-5 sm:h-6 lg:h-7 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <rect x="2" y="7" width="20" height="10" rx="2" />
+                                    <circle cx="12" cy="12" r="2" fill="#FFF9" />
+                                </svg>
+                                <span class="text-yellow-500 font-bold text-xs sm:text-sm">Profit</span>
+                            </div>
+                        </span>
+
+                        <span class="pointer-events-none absolute -bottom-4 sm:-bottom-6 lg:-bottom-8 -right-4 sm:-right-6 lg:-right-8 hidden sm:flex">
+                            <div class="flex items-center bg-white shadow-lg rounded-xl px-3 sm:px-4 py-2 space-x-2 border border-emerald-400 animate-float-updown">
+                                <svg class="w-5 sm:w-6 lg:w-7 h-5 sm:h-6 lg:h-7 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.5"/>
+                                    <text x="12" y="17" text-anchor="middle" fill="currentColor" font-size="13" font-family="Arial" dy="-.2em">$</text>
+                                </svg>
+                                <span class="text-emerald-600 font-bold text-xs sm:text-sm">Finance</span>
+                            </div>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Ticker - Enhanced Responsiveness -->
+    <div class="w-full bg-gradient-to-r from-slate-950 via-gray-900 to-slate-950 text-white py-3 sm:py-4 overflow-hidden border-y border-slate-800">
+        <div class="container-custom">
+            <div class="relative w-full h-6 sm:h-8 overflow-hidden">
+                <div class="absolute left-0 top-0 h-6 sm:h-8 flex animate-ticker-loop" style="will-change: transform;">
+                    <!-- Ticker Content (first copy) -->
+                    <span class="inline-flex items-center space-x-8 sm:space-x-12 text-sm sm:text-base font-medium whitespace-nowrap">
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">RELIANCE:</span>
+                            <span class="text-emerald-400 font-bold">₹2,847.50 (+1.2%)</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">TCS:</span>
+                            <span class="text-emerald-400 font-bold">₹4,123.75 (+0.8%)</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">INFY:</span>
+                            <span class="text-red-400 font-bold">₹1,634.25 (-0.3%)</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">HDFC:</span>
+                            <span class="text-emerald-400 font-bold">₹1,687.90 (+0.5%)</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">ICICI:</span>
+                            <span class="text-emerald-400 font-bold">₹1,267.30 (+1.1%)</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">ITC:</span>
+                            <span class="text-red-400 font-bold">₹456.75 (-0.7%)</span>
+                        </span>
+                    </span>
+                    <!-- Gap Spacer -->
+                    <span class="block" style="width:56px"></span>
+                    <!-- Ticker Content (second copy for seamless loop) -->
+                    <span class="inline-flex items-center space-x-8 sm:space-x-12 text-sm sm:text-base font-medium whitespace-nowrap">
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">RELIANCE:</span>
+                            <span class="text-emerald-400 font-bold">₹2,847.50 (+1.2%)</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">TCS:</span>
+                            <span class="text-emerald-400 font-bold">₹4,123.75 (+0.8%)</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">INFY:</span>
+                            <span class="text-red-400 font-bold">₹1,634.25 (-0.3%)</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">HDFC:</span>
+                            <span class="text-emerald-400 font-bold">₹1,687.90 (+0.5%)</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">ICICI:</span>
+                            <span class="text-emerald-400 font-bold">₹1,267.30 (+1.1%)</span>
+                        </span>
+                        <span class="flex items-center space-x-2">
+                            <span class="text-gray-300 font-semibold">ITC:</span>
+                            <span class="text-red-400 font-bold">₹456.75 (-0.7%)</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Features Section - Modern White UI -->
+<section class="relative py-24 lg:py-36 bg-white w-full">
+  <div class="container-custom">
+    
+    <!-- Heading -->
+    <div class="text-center mb-20">
+      <div class="inline-flex items-center px-5 py-2 rounded-full bg-gradient-to-r from-green-100 to-blue-100 text-green-700 font-semibold mb-6">
+        <svg class="w-5 h-5 mr-2 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+        </svg>
+        Premium Features
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-extrabold text-gray-900 mb-6">
+        All-in-One Platform for <span class="bg-gradient-to-r from-green-500 to-blue-500 bg-clip-text text-transparent">Smart Investing</span>
+      </h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+        Unlock cutting-edge tools, AI-driven insights, and real-time market intelligence designed to help investors stay ahead in the Indian stock market.
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      
+      <!-- Feature Card -->
+      <div class="group relative bg-white border border-gray-200 rounded-3xl p-10 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+        <div class="bg-gradient-to-r from-green-500 to-blue-500 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-green-600 transition-colors">Real-Time Market Data</h3>
+        <p class="text-gray-600 leading-relaxed mb-6">
+          Access lightning-fast live quotes, interactive charts, and global indices with millisecond precision to make smarter trading decisions.
+        </p>
+        <div class="flex items-center text-green-600 font-semibold">
+          <span>Explore Data</span>
+          <svg class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Feature Card -->
+      <div class="group relative bg-white border border-gray-200 rounded-3xl p-10 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+        <div class="bg-gradient-to-r from-blue-500 to-cyan-400 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors">AI-Powered Stock Screener</h3>
+        <p class="text-gray-600 leading-relaxed mb-6">
+          Screen 1,000+ NSE & BSE stocks with AI-driven insights, advanced filters, and predictive analytics to discover winning opportunities.
+        </p>
+        <div class="flex items-center text-blue-600 font-semibold">
+          <span>Run Screener</span>
+          <svg class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Feature Card -->
+      <div class="group relative bg-white border border-gray-200 rounded-3xl p-10 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+        <div class="bg-gradient-to-r from-purple-500 to-pink-500 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-purple-600 transition-colors">Portfolio Intelligence</h3>
+        <p class="text-gray-600 leading-relaxed mb-6">
+          Monitor holdings, track returns, and get AI-powered insights on risk, diversification, and long-term wealth creation.
+        </p>
+        <div class="flex items-center text-purple-600 font-semibold">
+          <span>Analyze Portfolio</span>
+          <svg class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </div>
+
+    <!-- Feature 4: Smart Alerts -->
+<div class="group bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 hover-lift border border-gray-100">
+  <div class="bg-gradient-to-r from-red-500 to-yellow-400 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
+      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.828 7l10.607-3.162L9.47 2a1 1 0 00-1.414 0l-5.656 5.656a1 1 0 000 1.414L8.343 9.172a1 1 0 001.414-1.414L7.929 7H4.828z"/>
+      </svg>
+  </div>
+  <h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-red-600 transition-colors">Smart Alerts & Notifications</h3>
+  <p class="text-gray-600 leading-relaxed mb-4">
+      Get intelligent alerts for price movements, earnings, market events, and personalized investment opportunities.
+  </p>
+  <div class="flex items-center text-gray-900 font-semibold group-hover:text-red-600 transition-colors">
+      <span>Setup alerts</span>
+      <svg class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+  </div>
+</div>
+
+
+<!-- Feature 5: Learning Hub -->
+<div class="group bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 hover-lift border border-gray-100">
+  <div class="bg-gradient-to-r from-cyan-500 to-blue-400 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
+      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 20h9" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4h9" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8h18M3 16h18M4 4h.01M4 20h.01" />
+      </svg>
+  </div>
+  <h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-cyan-600 transition-colors">Learning Hub</h3>
+  <p class="text-gray-600 leading-relaxed mb-4">
+      Access tutorials, articles, videos, and expert insights to improve your financial knowledge and make smarter investment decisions.
+  </p>
+  <div class="flex items-center text-gray-900 font-semibold group-hover:text-cyan-600 transition-colors">
+      <span>Explore learning</span>
+      <svg class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+  </div>
+</div>
+<!-- Feature 6: Security -->
+<div class="group bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 hover-lift border border-gray-100">
+  <div class="bg-gradient-to-r from-emerald-500 to-teal-400 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
+      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0-1.104-.896-2-2-2s-2 .896-2 2v1h4v-1z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 11V7a5 5 0 00-10 0v4a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2z" />
+      </svg>
+  </div>
+  <h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-emerald-600 transition-colors">Bank-Grade Security</h3>
+  <p class="text-gray-600 leading-relaxed mb-4">
+      Your data and transactions are protected with top-level encryption, multi-factor authentication, and secure cloud infrastructure.
+  </p>
+  <div class="flex items-center text-gray-900 font-semibold group-hover:text-emerald-600 transition-colors">
+      <span>Learn about security</span>
+      <svg class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+  </div>
+</div>
+
+
+
+    </div>
+  </div>
+</section>
+
+
+   <!-- IPO Section -->
+<section class="py-20 bg-gray-50 w-full overflow-x-clip">
+    <div class="container-custom">
+        <!-- Heading -->
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-yellow-400/20 to-orange-500/20 text-yellow-600 font-semibold mb-4">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                IPO Center
+            </div>
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-4">
+                Latest <span class="bg-gradient-to-r from-yellow-500 to-orange-600 bg-clip-text text-transparent">IPO Opportunities</span>
+            </h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                Stay updated with <span class="font-semibold text-gray-800">upcoming</span>, <span class="font-semibold text-gray-800">ongoing</span>, and <span class="font-semibold text-gray-800">recently listed IPOs</span> with real-time tracking and detailed analysis.
+            </p>
+        </div>
+        
+        <!-- Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Upcoming IPO -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-orange-100">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 px-3 py-1 rounded-full text-white text-sm font-semibold">
+                        Upcoming
+                    </div>
+                    <div class="text-2xl">🚀</div>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">TechCorp Solutions Ltd</h3>
+                <div class="space-y-3 mb-6 text-gray-700">
+                    <div class="flex justify-between">
+                        <span>Price Band:</span>
+                        <span class="font-semibold text-gray-900">₹450 - ₹500</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Opening:</span>
+                        <span class="font-semibold text-gray-900">Dec 15, 2024</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Lot Size:</span>
+                        <span class="font-semibold text-gray-900">30 shares</span>
+                    </div>
+                </div>
+                <button class="w-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all">
+                    Set Reminder
+                </button>
+            </div>
+
+            <!-- Live IPO -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-green-100">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="bg-gradient-to-r from-green-500 to-emerald-600 px-3 py-1 rounded-full text-white text-sm font-semibold flex items-center">
+                        <div class="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                        Live Now
+                    </div>
+                    <div class="text-2xl">📈</div>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">GreenEnergy Pvt Ltd</h3>
+                <div class="space-y-3 mb-6 text-gray-700">
+                    <div class="flex justify-between">
+                        <span>Subscription:</span>
+                        <span class="font-semibold text-green-600">2.4x</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Days Left:</span>
+                        <span class="font-semibold text-gray-900">2 days</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Price:</span>
+                        <span class="font-semibold text-gray-900">₹320 - ₹380</span>
+                    </div>
+                </div>
+                <button class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all">
+                    Apply Now
+                </button>
+            </div>
+
+            <!-- Recently Listed -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-blue-100">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="bg-gradient-to-r from-blue-500 to-indigo-600 px-3 py-1 rounded-full text-white text-sm font-semibold">
+                        Listed
+                    </div>
+                    <div class="text-2xl">💎</div>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">FinTech Innovations</h3>
+                <div class="space-y-3 mb-6 text-gray-700">
+                    <div class="flex justify-between">
+                        <span>Listing Gain:</span>
+                        <span class="font-semibold text-green-600">+24.5%</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Current Price:</span>
+                        <span class="font-semibold text-gray-900">₹748.50</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Issue Price:</span>
+                        <span class="font-semibold text-gray-900">₹600</span>
+                    </div>
+                </div>
+                <button class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-3 rounded-2xl font-semibold hover:shadow-lg transition-all">
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+  <!-- Market Tools Section -->
+<section class="py-20 bg-gray-900 relative w-full">
+  <div class="container-custom">
+    <!-- Heading -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-extrabold text-white mb-4">
+        Powerful 
+        <span class="bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+          Trading Tools
+        </span>
+      </h2>
+      <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+        Advanced calculators, screeners, and analysis tools to enhance your investment strategy.
+      </p>
+    </div>
+
+    <!-- Tools Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- SIP Calculator -->
+      <div class="group bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 border border-gray-700">
+        <div
+          class="bg-gradient-to-r from-green-500 to-emerald-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 transition-transform duration-300"
+        >
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+            />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">SIP Calculator</h3>
+        <p class="text-gray-400 text-sm mb-4">Calculate returns for systematic investment plans</p>
+        <button class="text-green-400 font-semibold hover:underline">Try Calculator →</button>
+      </div>
+
+      <!-- Fund Screener -->
+      <div class="group bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 border border-gray-700">
+        <div
+          class="bg-gradient-to-r from-purple-500 to-pink-500 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 transition-transform duration-300"
+        >
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+            />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Fund Screener</h3>
+        <p class="text-gray-400 text-sm mb-4">Filter mutual funds and ETFs by performance</p>
+        <button class="text-purple-400 font-semibold hover:underline">Screen Funds →</button>
+      </div>
+
+      <!-- Risk Analyzer -->
+      <div class="group bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 border border-gray-700">
+        <div
+          class="bg-gradient-to-r from-yellow-500 to-orange-500 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 transition-transform duration-300"
+        >
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+            />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Risk Analyzer</h3>
+        <p class="text-gray-400 text-sm mb-4">Assess portfolio risk and diversification</p>
+        <button class="text-yellow-400 font-semibold hover:underline">Analyze Risk →</button>
+      </div>
+
+      <!-- Goal Planner -->
+      <div class="group bg-gray-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 border border-gray-700">
+        <div
+          class="bg-gradient-to-r from-cyan-500 to-blue-500 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-6 transition-transform duration-300"
+        >
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+            />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Goal Planner</h3>
+        <p class="text-gray-400 text-sm mb-4">Plan investments for financial goals</p>
+        <button class="text-cyan-400 font-semibold hover:underline">Plan Goals →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+    <!-- News & Market Updates -->
+<section class="py-20 bg-gray-50 w-full">
+  <div class="container-custom">
+    <!-- Heading -->
+    <div class="text-center mb-16">
+      <div
+        class="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-red-500/10 to-pink-500/10 text-red-600 font-semibold mb-4"
+      >
+        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        Breaking News
+      </div>
+      <h2 class="text-4xl font-bold text-gray-900 mb-4">
+        Latest
+        <span
+          class="bg-gradient-to-r from-red-500 to-pink-500 bg-clip-text text-transparent"
+          >Market News</span
+        >
+      </h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+        Stay informed with real-time market news, analysis, and regulatory
+        updates.
+      </p>
+    </div>
+
+    <!-- News Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- News Article 1 -->
+      <article
+        class="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-red-100"
+      >
+        <div
+          class="h-48 bg-gradient-to-r from-red-500 to-pink-500 relative overflow-hidden"
+        >
+          <div
+            class="absolute inset-0 bg-black/30 flex items-center justify-center"
+          >
+            <svg
+              class="w-16 h-16 text-white opacity-50"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              />
+            </svg>
+          </div>
+          <div class="absolute top-4 left-4">
+            <span
+              class="bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-semibold"
+            >
+              Breaking
+            </span>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center text-sm text-gray-500 mb-3">
+            <span>2 hours ago</span>
+            <span class="mx-2">•</span>
+            <span>Market Analysis</span>
+          </div>
+          <h3
+            class="text-xl font-bold text-gray-900 mb-3 group-hover:text-red-600 transition-colors"
+          >
+            RBI Announces New Monetary Policy: Impact on Banking Stocks
+          </h3>
+          <p class="text-gray-600 mb-4">
+            The Reserve Bank of India's latest policy decisions are expected to
+            significantly impact banking sector valuations...
+          </p>
+          <button
+            class="text-red-600 font-semibold hover:underline"
+          >
+            Read More →
+          </button>
+        </div>
+      </article>
+
+      <!-- News Article 2 -->
+      <article
+        class="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-green-100"
+      >
+        <div
+          class="h-48 bg-gradient-to-r from-green-500 to-green-600 relative overflow-hidden"
+        >
+          <div
+            class="absolute inset-0 bg-black/30 flex items-center justify-center"
+          >
+            <svg
+              class="w-16 h-16 text-white opacity-50"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              />
+            </svg>
+          </div>
+          <div class="absolute top-4 left-4">
+            <span
+              class="bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-semibold"
+            >
+              Tech News
+            </span>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center text-sm text-gray-500 mb-3">
+            <span>4 hours ago</span>
+            <span class="mx-2">•</span>
+            <span>Technology</span>
+          </div>
+          <h3
+            class="text-xl font-bold text-gray-900 mb-3 group-hover:text-green-600 transition-colors"
+          >
+            IT Sector Rally Continues: TCS, Infosys Hit New Highs
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Major IT companies report strong quarterly results, driving the
+            technology index to record levels...
+          </p>
+          <button
+            class="text-green-600 font-semibold hover:underline"
+          >
+            Read More →
+          </button>
+        </div>
+      </article>
+
+      <!-- News Article 3 -->
+      <article
+        class="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-blue-100"
+      >
+        <div
+          class="h-48 bg-gradient-to-r from-blue-500 to-indigo-600 relative overflow-hidden"
+        >
+          <div
+            class="absolute inset-0 bg-black/30 flex items-center justify-center"
+          >
+            <svg
+              class="w-16 h-16 text-white opacity-50"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+              />
+            </svg>
+          </div>
+          <div class="absolute top-4 left-4">
+            <span
+              class="bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-semibold"
+            >
+              Market Update
+            </span>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center text-sm text-gray-500 mb-3">
+            <span>6 hours ago</span>
+            <span class="mx-2">•</span>
+            <span>IPO Update</span>
+          </div>
+          <h3
+            class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors"
+          >
+            Upcoming IPO Season: 15 Companies to Go Public This Quarter
+          </h3>
+          <p class="text-gray-600 mb-4">
+            A busy IPO calendar ahead with companies from various sectors
+            planning their market debut...
+          </p>
+          <button
+            class="text-blue-600 font-semibold hover:underline"
+          >
+            Read More →
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <section class="relative bg-gray-200 py-20 w-full">
+  <div class="container-custom">
+    <!-- Badge -->
+    <span class="inline-block px-5 py-1.5 mb-7 text-sm font-bold tracking-wider text-sky-800 bg-sky-100 rounded-full shadow transition">
+      ⭐ Trusted by 50,000+ Smart Investors
+    </span>
+
+    <!-- Heading -->
+    <h1 class="text-4xl md:text-5xl font-black tracking-tight text-gray-900 leading-tight">
+      Ready to Start Your <span class="text-emerald-600">Investment Journey?</span>
+    </h1>
+
+    <!-- Subheading -->
+    <p class="mt-4 mb-2 text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+      Get real-time data, AI-driven insights, and smart tools to help you invest with confidence.
+    </p>
+
+    <!-- Buttons -->
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a href="#signup"
+        class="px-7 py-3 rounded-lg font-semibold shadow-lg bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-white transition focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+        aria-label="Create Free Account">
+        Create Free Account →
+      </a>
+      <a href="#features"
+        class="px-7 py-3 rounded-lg font-semibold border-2 border-emerald-400 text-emerald-700 bg-white hover:bg-emerald-50 shadow transition focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+        aria-label="Explore All Features">
+        Explore All Features
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="mt-16 grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-6">
+      <!-- Card 1 -->
+      <div class="rounded-2xl px-6 py-7 shadow-lg bg-gradient-to-tr from-sky-500 via-sky-400 to-cyan-400 text-white flex flex-col items-center">
+        <h3 class="text-4xl font-extrabold counter" data-target="50000" aria-label="Active Users">0</h3>
+        <p class="text-sm opacity-90 mt-1.5">Active Users</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="rounded-2xl px-6 py-7 shadow-lg bg-gradient-to-br from-violet-500 via-indigo-400 to-blue-400 text-white flex flex-col items-center">
+        <h3 class="text-4xl font-extrabold counter" data-target="500" aria-label="Crore Assets">0</h3>
+        <p class="text-sm opacity-90 mt-1.5">Crore Assets</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="rounded-2xl px-6 py-7 shadow-lg bg-gradient-to-tr from-rose-400 via-pink-500 to-fuchsia-500 text-white flex flex-col items-center">
+        <h3 class="text-4xl font-extrabold counter" data-target="99.9" aria-label="Percent Uptime">0</h3>
+        <p class="text-sm opacity-90 mt-1.5">% Uptime</p>
+      </div>
+      <!-- Card 4 -->
+      <div class="rounded-2xl px-6 py-7 shadow-lg bg-gradient-to-bl from-yellow-400 via-amber-500 to-orange-400 text-white flex flex-col items-center">
+        <h3 class="text-4xl font-extrabold counter" data-target="24" aria-label="Support Hours">0</h3>
+        <p class="text-sm opacity-90 mt-1.5">Support Hours</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Footer (Include from footer.html) -->
+    <div id="footer-placeholder"></div>
+
+<script src="js/index.js"></script>
+</body>
+</html>
